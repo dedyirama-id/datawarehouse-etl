@@ -1,0 +1,16 @@
+services:
+  etl_adventureworks:
+    container_name: aw-etl
+    image: postgres:15
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: postgres
+    ports:
+      - "30011:5432"
+    volumes:
+      - etl_data:/var/lib/postgresql/data
+      - ./seed:/seed
+
+volumes:
+  etl_data:
